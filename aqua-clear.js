@@ -218,7 +218,7 @@ const MOVE_THRESH = 14; // lower threshold: small swipes register as movement so
 cv.addEventListener("pointerdown", e => {
   // accept touches during the boss warning too, so a swipe started there
   // is already tracked the instant play resumes
-    if (G.state !== "playing" && G.state !== "bosswarn") return;
+  if (G.state !== "playing" && G.state !== "bosswarn") return;
   if (e.pointerType === "mouse") { mouse.present = true; mouse.x = e.clientX; mouse.y = e.clientY; mouse.firing = true; return; }
   pointers.set(e.pointerId, { ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY, t0: performance.now(), mode: "press" });
 }, { passive: true });
@@ -253,7 +253,7 @@ window.addEventListener("blur", () => {
 window.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   keys[k] = true;
-    if (k === " ") { e.preventDefault(); pumpHeld = true; }
+  if (k === " ") { e.preventDefault(); pumpHeld = true; }
   if (k === "tab") { e.preventDefault(); switchTank(); }
   if (k === "b") toggleBook();
   if (k === "m") tryMix(player && player.active);
@@ -1037,13 +1037,13 @@ function cancelCard() {
 function resumeAfterCards() { hide("card-select"); G.state = "playing"; nextWave(); }
 
 function gameOver() {
-    G.state = "gameover"; hide("hud");
+  G.state = "gameover"; hide("hud");
   if (bookOpen) { bookOpen = false; hide("book-overlay"); }
   if (G.wave > G.bestWave) G.bestWave = G.wave;
   const goTitle = document.querySelector(".go-title");
-    if (goTitle) goTitle.textContent = "GAME OVER";
-    document.getElementById("go-stats").innerHTML =
-      `Reached: <b>Wave ${G.wave}</b><br>Waves cleared: <b>${stats.wavesSurvived}</b><br>Enemies slain: <b>${stats.kills}</b><br>Bosses felled: <b>${stats.bosses}</b><br>Time alive: <b>${stats.time.toFixed(0)}s</b><br>Water types found: <b>${cookbook.size} / ${RECIPES.length}</b>`;
+  if (goTitle) goTitle.textContent = "GAME OVER";
+  document.getElementById("go-stats").innerHTML =
+  `Reached: <b>Wave ${G.wave}</b><br>Waves cleared: <b>${stats.wavesSurvived}</b><br>Enemies slain: <b>${stats.kills}</b><br>Bosses felled: <b>${stats.bosses}</b><br>Time alive: <b>${stats.time.toFixed(0)}s</b><br>Water types found: <b>${cookbook.size} / ${RECIPES.length}</b>`;
   show("game-over");
   beep(200, 0.4, "sawtooth", 0.14); beep(120, 0.6, "sawtooth", 0.12);
 }
@@ -1232,8 +1232,8 @@ function drawGround() {
   const T = 80;
   const x0 = Math.floor(cam.x / T), y0 = Math.floor(cam.y / T);
   const x1 = Math.ceil((cam.x + W) / T), y1 = Math.ceil((cam.y + H) / T);
-    const G0 = ["#1b3326", "#1f3a2b", "#22402f"];
-    const dot = "rgba(120,200,140,0.06)";
+  const G0 = ["#1b3326", "#1f3a2b", "#22402f"];
+  const dot = "rgba(120,200,140,0.06)";
   for (let tx = x0; tx < x1; tx++) for (let ty = y0; ty < y1; ty++) {
     const h = ((tx * 73856093) ^ (ty * 19349663)) >>> 0;
     ctx.fillStyle = G0[h % 3];
@@ -1255,12 +1255,12 @@ function drawVignette() {
   ctx.fillStyle = vignetteGrad; ctx.fillRect(0, 0, W, H);
 }
 function drawWorldEdge() {
-    ctx.save(); ctx.fillStyle = "#0a1622";
+  ctx.save(); ctx.fillStyle = "#0a1622";
   if (cam.x < 0) ctx.fillRect(0, 0, -cam.x, H);
   if (cam.y < 0) ctx.fillRect(0, 0, W, -cam.y);
   if (cam.x + W > WORLD.w) ctx.fillRect(sx(WORLD.w), 0, W, H);
   if (cam.y + H > WORLD.h) ctx.fillRect(0, sy(WORLD.h), W, H);
-    ctx.strokeStyle = "rgba(58,166,255,0.4)"; ctx.lineWidth = 6;
+  ctx.strokeStyle = "rgba(58,166,255,0.4)"; ctx.lineWidth = 6;
   ctx.strokeRect(sx(0), sy(0), WORLD.w, WORLD.h);
   ctx.restore();
 }
