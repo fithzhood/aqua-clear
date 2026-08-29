@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0a1622" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <title>AQUA SIEGE</title>
+  <link rel="stylesheet" href="aqua-clear.css?v=1" />
+</head>
+<body>
+  <div id="game-root">
+    <!-- ===== Game canvas ===== -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ===== In-game HUD ===== -->
+    <div id="hud" class="hidden">
+      <!-- Top left: Hearts -->
+      <div id="hp-box">
+        <div id="hearts"></div>
+      </div>
+
+      <!-- Top right: wave / xp / level -->
+      <div id="top-right">
+        <div id="wave-text">WAVE 1</div>
+        <div id="xp-bar"><div id="xp-fill"></div></div>
+        <div id="level-text">LV 1</div>
+      </div>
+
+      <!-- Bottom left: tanks -->
+      <div id="tank-area">
+        <div id="tanks"></div>
+        <button id="switch-tank-btn" class="hud-btn hidden">⇄</button>
+      </div>
+
+      <!-- Bottom right: book + dodge -->
+      <div id="bottom-right">
+        <button id="dodge-btn" class="hud-btn round hidden">DASH</button>
+        <button id="book-icon" class="hud-btn round">📖</button>
+      </div>
+
+      <!-- Center bottom: pump -->
+      <button id="pump-btn" class="hidden">PUMP</button>
+    </div>
+
+    <!-- ===== Main menu ===== -->
+    <div id="main-menu" class="overlay">
+      <div class="menu-inner">
+        <h1 id="game-title">AQUA<span>SIEGE</span></h1>
+        <p class="tagline">Survive the tide. Master the mix.</p>
+        <button id="play-btn" class="big-btn">PLAY</button>
+        <div id="best-score">Best: Wave 0</div>
+        <div class="controls-hint">
+          <strong>Mobile:</strong> swipe to move · tap/hold a spot to shoot there<br />
+          <strong>Desktop:</strong> WASD to move · click/hold to shoot toward cursor · Space pump · Tab switch · B book
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Enhancement card selection ===== -->
+    <div id="card-select" class="overlay hidden">
+      <div class="card-select-inner">
+        <h2 id="card-title">CHOOSE AN ENHANCEMENT</h2>
+        <div id="cards"></div>
+        <div id="card-confirm" class="hidden">
+          <div id="card-confirm-name"></div>
+          <div id="card-confirm-btns">
+            <button id="card-ok" class="confirm-btn ok">CONFIRM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Boss warning ===== -->
+    <div id="boss-warning" class="overlay hidden">
+      <div class="boss-warn-text">⚠ BOSS INCOMING ⚠</div>
+      <div id="boss-warn-name"></div>
+    </div>
+
+    <!-- ===== Wave banner ===== -->
+    <div id="wave-banner" class="hidden"></div>
+
+    <!-- ===== Book overlay (pauses game) ===== -->
+    <div id="book-overlay" class="hidden">
+      <div id="book">
+        <div id="book-tabs">
+          <button id="tab-cookbook" class="book-tab active">COOKBOOK</button>
+          <button id="tab-monstro" class="book-tab">MONSTROPEDIA</button>
+        </div>
+        <div id="book-content"></div>
+      </div>
+      <button id="book-close">✕</button>
+    </div>
+
+    <!-- ===== Game over ===== -->
+    <div id="game-over" class="overlay hidden">
+      <div class="menu-inner">
+        <h1 class="go-title">GAME OVER</h1>
+        <div id="go-stats"></div>
+        <button id="restart-btn" class="big-btn">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="aqua-clear.js?v=1"></script>
+</body>
+</html>
