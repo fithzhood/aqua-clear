@@ -2120,7 +2120,11 @@ function renderMenu() {
   ctx.clearRect(0, 0, W, H); const p = pools[3], saved = enemies; enemies = [];
   cam.x = clamp(p.x - W / 2 - Math.min(W * 0.3, 150) + Math.sin(VT * 0.12) * 120, 0, Math.max(0, WORLD.w - W)); cam.y = clamp(p.y - H * 0.3 + Math.cos(VT * 0.1) * 26, 0, Math.max(0, WORLD.h - H));
   drawScene(); drawAir(); drawVignette(); enemies = saved;
-  const z = clamp(Math.min(W / 330, H / 560), 0.8, 1.9), side = H < 520 && W > H, cx = W * (side ? 0.72 : 0.5), cy = H * (side ? 0.5 : 0.54); // on a sideways phone the cast steps aside
+  const side = H < 520 && W > H, cx = W * (side ? 0.72 : 0.5); let z = clamp(Math.min(W / 330, H / 560), 0.8, 1.9), cy = H * 0.5; // on a sideways phone the cast steps aside
+  if (!side) { // upright: the cast fits between the tagline and PLAY, whatever the system font size
+    const box = id => document.querySelector(id).getBoundingClientRect(), top = Math.max(box("#game-title").bottom, box(".tagline").bottom), bot = box("#play-btn").top;
+    z = clamp((bot - top) / 226, 0.6, z); cy = clamp(H * 0.54, top + 130 * z, Math.max(top + 130 * z, bot - 94 * z));
+  }
   for (const [k, dx, dy, dir] of CAST) {
     const e = ENEMY_TYPES[k], d = CRITTERS[e.sprite], r = e.radius, x = cx + dx * z, y = cy + dy * z + (d.air ? Math.sin(VT * 2 + dx) * 6 : 0), q = z * 1.25;
     groundShadow(x, y + r * q * (d.air ? 1.9 : 0.95), r * q * (d.air ? 0.7 : 1), 0.32); stamp(critterFrame(e.sprite, k, e.color, Math.floor(((VT / d.period + dx * 0.01 + 9) % 1) * d.frames), dir, 2), x, y, q);

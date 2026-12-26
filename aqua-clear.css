@@ -133,6 +133,7 @@ button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
 #game-title span { display: block; color: var(--sun); }
 .tagline { margin-top: 22px; font-size: 17px; font-weight: 600; text-shadow: var(--outline); }
 #play-btn { margin-top: auto; }
+#restart-btn { white-space: nowrap; padding-left: 24px; padding-right: 24px; }
 #best-score { margin-top: 16px; color: var(--xp); font-weight: 700; font-size: 17px; text-shadow: var(--outline); }
 .controls-hint { margin-top: 10px; color: var(--ice); font-size: 13px; line-height: 1.6; }
 @media (max-height: 520px) { .tagline { display: none; } .big-btn { font-size: 24px; padding: 12px 44px 15px; } #best-score { margin-top: 8px; } .controls-hint { margin-top: 4px; font-size: 12px; } }
