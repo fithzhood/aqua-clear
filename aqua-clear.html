@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0a1622" />
+  <meta name="theme-color" content="#1b2f55" />
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <title>AQUA SIEGE</title>
-  <link rel="stylesheet" href="aqua-clear.css?v=1" />
+  <link rel="stylesheet" href="aqua-clear.css?v=2" />
 </head>
 <body>
   <div id="game-root">
@@ -33,13 +33,13 @@
       <!-- Bottom left: tanks -->
       <div id="tank-area">
         <div id="tanks"></div>
-        <button id="switch-tank-btn" class="hud-btn hidden">⇄</button>
+        <button id="switch-tank-btn" class="hud-btn hidden" data-icon="swap" aria-label="Switch tank"></button>
       </div>
 
       <!-- Bottom right: book + dodge -->
       <div id="bottom-right">
-        <button id="dodge-btn" class="hud-btn round hidden">DASH</button>
-        <button id="book-icon" class="hud-btn round">📖</button>
+        <button id="dodge-btn" class="hud-btn round hidden" data-icon="dodge" aria-label="Dash"></button>
+        <button id="book-icon" class="hud-btn round" data-icon="book" aria-label="Book"></button>
       </div>
 
       <!-- Center bottom: pump -->
@@ -76,7 +76,8 @@
 
     <!-- ===== Boss warning ===== -->
     <div id="boss-warning" class="overlay hidden">
-      <div class="boss-warn-text">⚠ BOSS INCOMING ⚠</div>
+      <div class="boss-warn-text">BOSS INCOMING</div>
+      <img id="boss-warn-art" alt="" />
       <div id="boss-warn-name"></div>
     </div>
 
@@ -92,7 +93,7 @@
         </div>
         <div id="book-content"></div>
       </div>
-      <button id="book-close">✕</button>
+      <button id="book-close" data-icon="close" aria-label="Close"></button>
     </div>
 
     <!-- ===== Game over ===== -->
@@ -105,6 +106,6 @@
     </div>
   </div>
 
-  <script src="aqua-clear.js?v=1"></script>
+  <script src="aqua-clear.js?v=2"></script>
 </body>
 </html>
